@@ -1,8 +1,10 @@
 # develop_base_on_serviceme
 
-**ServiceMe 定制化交付基础工具包**
+**ServiceMe 定制化交付 GitHub Copilot Skills 工具包**
 
-帮助交付工程师基于 ServiceMe GenAI 平台，快速开发客户定制化需求。
+为交付工程师提供一组 GitHub Copilot Skills，帮助基于 ServiceMe GenAI 平台快速开发客户定制化需求。
+
+> 本项目为纯 Skills 架构，除 Skills 文件外不包含其他业务代码。
 
 ## 快速开始
 
@@ -11,25 +13,13 @@
 ```bash
 cp .env.example .env
 # 编辑 .env，填入你的 Azure DevOps PAT
+# AZURE_DEVOPS_PAT=<your-pat>
 ```
 
-### 2. 安装依赖
+### 2. 安装依赖（部分 skill 脚本需要）
 
 ```bash
 uv sync
-```
-
-### 3. 查询 Wiki
-
-```bash
-# 查看定制化开发速查清单
-make wiki ARGS='--wiki-id SERVICEME-NEXT.wiki --page-id 241'
-
-# 搜索关键词
-make wiki ARGS='--wiki-id SERVICEME-NEXT.wiki --search 主题'
-
-# 查看所有命令
-make help
 ```
 
 ## 项目结构
@@ -37,27 +27,28 @@ make help
 ```
 develop_base_on_serviceme/
 ├── .github/skills/
-│   ├── serviceme-dev/     # 主技能：定制化开发辅助指南
-│   ├── spec-flow/         # 结构化开发工作流
-│   └── using-superpowers/ # 技能调用元规则
-├── src/serviceme_dev/     # Python 工具包
-│   ├── api.py             # Azure DevOps Wiki API
-│   ├── config.py          # 配置加载与日志
-│   ├── sync.py            # 命令入口
-│   └── commands/
-│       └── wiki.py        # wiki 查看/搜索命令
+│   ├── serviceme-dev/         # Wiki 查询：查看/搜索 Azure DevOps Wiki
+│   │   └── scripts/wiki.py
+│   ├── custom-css/            # CSS 定制化项目脚手架
+│   │   ├── assets/            # 模板文件（custom.css / nginx conf / docker-compose）
+│   │   └── scripts/new_css.py
+│   ├── custom-frontend/       # 前端定制化项目脚手架
+│   │   └── scripts/new_frontend.py
+│   └── query-requirements/    # 需求查询：直接从 Azure DevOps 搜索工作项
+│       └── scripts/query_requirements.py
 ├── config/
-│   └── serviceme_config.yaml   # 组织/项目/Wiki 配置
-├── logs/                  # 运行日志（自动创建）
-├── .env.example           # PAT 配置模板
-├── Makefile               # make wiki / make help
-└── pyproject.toml         # uv 依赖管理
+│   └── serviceme_config.yaml  # 组织/项目/Wiki/模板仓库配置
+├── .env.example               # PAT 配置模板
+└── pyproject.toml             # uv 依赖管理（requests / PyYAML / python-dotenv）
 ```
 
-## Skills（AI 辅助）
+## Skills 说明
 
-本项目为 GitHub Copilot / Claude 等 AI 助手提供了技能文件（`.github/skills/`），让 AI 助手能够：
+| Skill | 功能 |
+|---|---|
+| `serviceme-dev` | 查询 Azure DevOps Wiki，获取定制化开发文档 |
+| `custom-css` | 一键生成 CSS 定制化项目的目录结构和配置文件 |
+| `custom-frontend` | 从官方模板克隆前端定制化项目并完成初始配置 |
+| `query-requirements` | 按关键词或 ID 从 Azure DevOps 搜索需求工作项 |
 
-- 理解定制化开发场景和平台能力边界
-- 自动查询 Wiki 获取最新文档
-- 按结构化流程（spec-flow）规划开发任务
+每个 Skill 的详细说明见各自 `SKILL.md`。
