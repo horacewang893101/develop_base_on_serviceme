@@ -1,0 +1,63 @@
+organization: medalsoftinc
+project: SERVICEME-NEXT
+
+# 支持多个 Query，每个代表一个视图（例如：我创建的 Story、团队 Backlog 等）
+# key 用于在 index 清单里标记来源，可自行修改为更有意义的名字。
+queries:
+  - id: 7dc65f44-9957-4040-a422-4f2981cc5910
+    key: my_stories
+    name: "我创建的 Story"
+  - id: da0e3d72-43d8-49f5-86b4-ec71af24df7d
+    key: cynthia_stories
+    name: "Cynthia 创建的 Story"
+
+# 兼容旧格式：如果你仍然只配置 query_id，脚本会自动把它当成一个默认 query 使用。
+# query_id: 7dc65f44-9957-4040-a422-4f2981cc5910
+# Personal Access Token (PAT) is read from environment variable AZURE_DEVOPS_PAT
+#   export AZURE_DEVOPS_PAT="your_token_here"
+pat_env_var: AZURE_DEVOPS_PAT
+
+# Requirements output settings
+requirements_dir: requirements
+file_name_pattern: "{id}-{title}.md"  # will sanitize title
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 新建需求的默认值
+# ──────────────────────────────────────────────────────────────────────────────
+new_item_defaults:
+  type: "User Story"
+  state: "New"
+  reason: "New"
+  area_path: "SERVICEME-NEXT"
+  iteration_path: "SERVICEME-NEXT"
+  tags: []
+  template: "templates/story.md"
+
+# 创建时的必填字段（推送到 Azure DevOps 前必须填写，否则报错）
+required_fields_on_create:
+  - title
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 推送到 Azure DevOps 时的字段映射
+# ──────────────────────────────────────────────────────────────────────────────
+create_mapping:
+  type: "System.WorkItemType"
+  title: "System.Title"
+  state: "System.State"
+  reason: "System.Reason"
+  area_path: "System.AreaPath"
+  iteration_path: "System.IterationPath"
+  tags: "System.Tags"
+  description: "System.Description"
+
+# 推送时用于更新描述的内容来源（从 markdown 段落拼接）
+# 格式: "section:段落标题" 用 + 连接多个
+description_source: "section:业务背景+section:需求内容+section:验收标准"
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Wiki settings (optional)
+# ──────────────────────────────────────────────────────────────────────────────
+wiki:
+  default_wiki: "SERVICEME-NEXT.wiki"
+  search_max_pages: 200
+  search_result_limit: 20

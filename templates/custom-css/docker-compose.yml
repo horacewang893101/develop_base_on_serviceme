@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  serviceme-frontend:
+    image: servicemerelease.azurecr.io/serviceme-frontend:${SERVICEME_VERSION:-latest}
+    ports:
+      - "80:80"
+    environment:
+      - SML_BACKEND_URL=${SERVICEME_BASE_URL}/webapi/
+      - SML_KNOWLEDGE_BACKEND_URL=${SERVICEME_BASE_URL}/knowledge-webapi/
+    volumes:
+      # nginx 自定义配置
+      - ./custom.conf:/etc/nginx/custom_conf/custom.conf
+      # 静态资源目录（CSS、图片等）
+      - ./static:/usr/share/nginx/static

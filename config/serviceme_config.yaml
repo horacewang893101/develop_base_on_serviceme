@@ -1,0 +1,32 @@
+organization: medalsoftinc
+project: SERVICEME-NEXT
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 凭据配置（敏感值请放到 .env，这里只存键名映射）
+# ──────────────────────────────────────────────────────────────────────────────
+# Azure DevOps PAT —— 用于 Wiki 查询、拉取代码模板
+pat_env_var: AZURE_DEVOPS_PAT
+
+# 客户环境数据库（定开时需要在客户数据库新增表时使用）
+# DB_CONNECTION_STRING=postgresql://user:pass@host:5432/dbname
+db_connection_env_var: DB_CONNECTION_STRING
+
+# 客户 ServiceMe 实例地址（用于环境变量配置、API 调用等）
+# SERVICEME_BASE_URL=https://your-customer.serviceme.com
+serviceme_url_env_var: SERVICEME_BASE_URL
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Wiki 设置
+# ──────────────────────────────────────────────────────────────────────────────
+wiki:
+  default_wiki: "SERVICEME-NEXT.wiki"
+  search_max_pages: 200
+  search_result_limit: 20
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 定制化开发模板仓库
+# ──────────────────────────────────────────────────────────────────────────────
+templates:
+  frontend: "https://dev.azure.com/medalsoftinc/SERVICEME-NEXT/_git/serviceme-custom-frontend-template"
+  backend: "https://dev.azure.com/medalsoftinc/SERVICEME-NEXT/_git/serviceme-custom-backend-template"
+  nginx_demo: "https://dev.azure.com/medalsoftinc/SERVICEME-NEXT/_git/serviceme-custom-nginx-config-demo"
